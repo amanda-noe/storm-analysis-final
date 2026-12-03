@@ -56,4 +56,22 @@ https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/
 - SQL
 - Git and GitHub
 
-## Reproducability
+## Data Acquisition
+
+NOAA Storm Events data were downloaded using a Bash script. The downloaded data 
+include five years of data (2019-2023) and includes three file types (details, fatalities, locations)
+
+A download manifest was made that records the year, file type, creation date, and
+and filename for each downloaded file.
+
+
+## Database Design
+
+This project utilized SQLite to organize the NOAA Storm Events data into four 
+relational tables: states, episodes, events, and fatalities.
+
+The states table serves as a lookup table. Primary and foreign keys as well as 
+arrows connect the storm events with their corresponding state, episode, and
+fatalities.
+
+This analysis focuses on events where the `EVENT_TYPE` is Tornado.
