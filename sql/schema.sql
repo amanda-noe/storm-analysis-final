@@ -16,6 +16,11 @@ CREATE TABLE events (
     event_type TEXT NOT NULL,
     event_year INTEGER NOT NULL,
     tor_f_scale TEXT,
+    begin_date_time TEXT,
+    end_date_time TEXT,
+    timezone TEXT,
+    damage_property REAL,
+    damage_crops REAL
 );
 
 CREATE TABLE fatalities (
