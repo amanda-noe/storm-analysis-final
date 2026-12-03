@@ -75,3 +75,9 @@ arrows connect the storm events with their corresponding state, episode, and
 fatalities.
 
 This analysis focuses on events where the `EVENT_TYPE` is Tornado.
+
+### Entity-Relationship Diagram
+
+The database structure and relationships are shown in the following ERD.
+
+![Storm Data ERD](reports/figures/storm_ERD.png)!
