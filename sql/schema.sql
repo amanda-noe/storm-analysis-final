@@ -7,6 +7,7 @@ CREATE TABLE states (
 
 CREATE TABLE episodes (
     episode_id INTEGER PRIMARY KEY
+    episode_narrative TEXT
 );
 
 CREATE TABLE events (
