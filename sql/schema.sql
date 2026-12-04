@@ -6,15 +6,19 @@ CREATE TABLE states (
 );
 
 CREATE TABLE episodes (
-    episode_id INTEGER PRIMARY KEY
-    episode_narrative TEXT
+    episode_id INTEGER PRIMARY KEY,
+    episode_narrative TEXT NOT NULL
+);
+
+CREATE TABLE event_types (
+    event_type TEXT PRIMARY KEY
 );
 
 CREATE TABLE events (
     event_id INTEGER PRIMARY KEY,
     episode_id INTEGER REFERENCES episodes(episode_id),
     state_fips TEXT REFERENCES states(state_fips),
-    event_type TEXT NOT NULL,
+    event_type TEXT REFERENCES event_types(event_type),
     event_year INTEGER NOT NULL,
     tor_f_scale TEXT,
     begin_date_time TEXT,
