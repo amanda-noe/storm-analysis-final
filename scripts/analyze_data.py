@@ -113,6 +113,9 @@ plt.barh(
     top_states["tornado_count"].iloc[::-1]
 )
 
+# Add tornado counts next to bars
+plt.bar_label(bars, padding=3)
+
 plt.title("Top 10 States by Tornado Count (2019–2023)")
 plt.xlabel("Number of Tornadoes")
 plt.ylabel("State")
@@ -128,10 +131,18 @@ plt.show()
 # Figure 2: Tornado distribution by EF scale
 plt.figure(figsize=(9, 6))
 
-plt.bar(
+bars = plt.bar(
     scale_data["tor_f_scale"].astype(str),
     scale_data["tornado_count"]
 )
+
+# Add percentages above bars
+labels = [
+    f"{percentage:.1f}%"
+    for percentage in scale_data["percentage"]
+]
+
+plt.bar_label(bars, labels=labels, padding=3)
 
 plt.title("Tornado Distribution by EF Scale (2019–2023)")
 plt.xlabel("Enhanced Fujita Scale")
@@ -146,11 +157,18 @@ plt.savefig(
 plt.show()
 
 # Figure 3: EF scale distribution across the top 10 states
-state_scale_pivot.plot(
-    kind="barh",
-    stacked=True,
-    figsize=(11, 7)
-)
+for container in ax.containers:
+    labels = [
+        int(value) if value >= 30 else ""
+        for value in container.datavalues
+    ]
+
+    ax.bar_label(
+        container,
+        labels=labels,
+        label_type="center",
+        fontsize=8
+    )
 
 plt.title("Tornado Intensity Distribution Across the Top 10 States")
 plt.xlabel("Number of Tornadoes")
