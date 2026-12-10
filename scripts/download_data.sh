@@ -1,6 +1,8 @@
 
 #!/bin/bash
 
+set -e
+
 # Defining needed information for downloading
 BASE_URL="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/"
 
@@ -10,6 +12,8 @@ FILE_TYPES=(details fatalities )
 
 # Setting the download directory
 RAW_DIR="data/raw"
+
+mkdir -p "$RAW_DIR"
 
 # Download the NOAA directory listing
 curl -fsSL --connect-timeout 20 --max-time 300 \
