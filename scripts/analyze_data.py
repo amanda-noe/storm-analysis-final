@@ -196,7 +196,14 @@ top_states.to_csv(
     index=False
 )
 
-# Table 2: Tornado distribution by EF scale
+# Table 2: All 50 states by tornado count
+# Save all states as a CSV
+state_data.to_csv(
+    "reports/tables/all_states_tornado_counts.csv",
+    index=False
+)
+
+# Table 3: Tornado distribution by EF scale
 # Save table
 scale_data.to_csv(
     "reports/tables/tornadoes_by_ef_scale.csv",

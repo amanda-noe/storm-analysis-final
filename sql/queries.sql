@@ -50,7 +50,7 @@ WHERE events.event_type = "Tornado"
 GROUP BY episodes.episode_id, events.tor_f_scale
 ORDER BY episodes.episode_id, events.tor_f_scale;
 
--- Question 6: How man fatalities were associated with tornadoes in each state?
+-- Question 6: How many fatalities were associated with tornadoes in each state?
 SELECT states.state_name, COUNT(*) AS fatality_count
 FROM fatalities
 JOIN events

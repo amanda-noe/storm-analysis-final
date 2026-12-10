@@ -14,40 +14,25 @@ tornados, but I will do less extensive research on this topic.
 
 1. Which states experience the most tornados?
 2. What is the distribution of tornadoes across the EF scale?
-3. Do states with more tornadoes also experience more intense tornadoes
 
 ## Data Source
 
-NOAA Storm Events Database Downloads:
-https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/
+Data were obtained from the National Oceanic and Atmospheric Administration (NOAA) Storm Events Database.
+
+NOAA bulk CSV files for 2019-2023 were used, including event details and fatalities data.
 
 ## Study Period
 
 2019-2023
 
-## Variables
-
-- EVENT_ID
-- YEAR
-- MONTH_NAME
-- STATE
-- EVENT_TYPE
-- TOR_F_SCALE
-- BEGIN_DATE_TIME
-- END_DATE_TIME
-- BEGIN_LAT
-- BEGIN_LON
-- END_LAT
-- END_LON
-
 ## Project Structure
 
-- data/raw/: Original NOAA datasets
-- data/processed/: Cleaned datasets
-- notebooks/: Exploratory analysis
-- scripts/: Data processing scripts
-- sql/: SQL queries
-- reports/: Analysis outputs and visualizations
+- `data/raw/:` Original NOAA datasets and download manifest
+- `data/:` generated SQLite database
+- `scripts/:` Python and shell scripts for downloading, inspecting, cleaning, validating, and analyzing the data.
+- `sql/:` Database schema, SQL queries, and indexes
+- `reports/figures/:` Generated figures and database entity relationship diagram
+- `reports/tables/:` Generated tables
 
 ## Tools 
 
@@ -56,6 +41,10 @@ https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/
 - SQL
 - Git and GitHub
 
+## Requirements
+
+Python 3 and the packages listed in `reqirements.txt` are required
+
 ## Data Acquisition
 
 NOAA Storm Events data were downloaded using a Bash script. The downloaded data 
@@ -63,7 +52,6 @@ include five years of data (2019-2023) and includes three file types (details, f
 
 A download manifest was made that records the year, file type, creation date, and
 and filename for each downloaded file.
-
 
 ## Database Design
 
@@ -81,3 +69,46 @@ This analysis focuses on events where the `EVENT_TYPE` is Tornado.
 The database structure and relationships are shown in the following ERD.
 
 ![Storm Data ERD](reports/figures/storm_ERD.png)!
+
+## Reproducing the Project
+
+Clone the repository and navigate into the project directory.
+
+Create and activate a virtual environment:
+
+`python3 -m venv .venv`
+`source .venv/bin/activate`
+
+Install the required packages:
+
+`python -m pip install -r requirements.txt`
+
+Download the NOAA data:
+
+`bash scripts/download_data.sh`
+
+Inspect the downloaded data: 
+
+`python scripts/inspect_data.py`
+
+Clean the data and create the SQLite database:
+
+`python scripts/clean_load_data.py`
+
+Validate the database: 
+
+`python scripts/validate_data.py`
+
+Look up individual storm events in the SQLite database (optional):
+
+`python scripts/lookup_event.py`
+
+Run the analysis and generate the figures and tables:
+
+`python scripts/analyze_data.py`
+
+## Outputs
+
+The analysis generates three figures and two tables summarizing the distribution by state and EF scale.
+
+The detailed project report provides the research background, database design, methodology, findings, limitations, and conclusions.
