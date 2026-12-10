@@ -108,12 +108,11 @@ print(state_scale_pivot)
 # Figure 1: Top 10 states by tornado count
 plt.figure(figsize=(10, 6))
 
-plt.barh(
+bars = plt.barh(
     top_states["state_name"].iloc[::-1],
     top_states["tornado_count"].iloc[::-1]
 )
 
-# Add tornado counts next to bars
 plt.bar_label(bars, padding=3)
 
 plt.title("Top 10 States by Tornado Count (2019–2023)")
@@ -157,6 +156,12 @@ plt.savefig(
 plt.show()
 
 # Figure 3: EF scale distribution across the top 10 states
+ax = state_scale_pivot.plot(
+    kind="barh",
+    stacked=True,
+    figsize=(11, 7)
+)
+
 for container in ax.containers:
     labels = [
         int(value) if value >= 30 else ""

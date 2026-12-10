@@ -6,7 +6,7 @@ BASE_URL="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/"
 
 YEARS=(2019 2020 2021 2022 2023)
 
-FILE_TYPES=(details fatalities locations)
+FILE_TYPES=(details fatalities )
 
 # Setting the download directory
 RAW_DIR="data/raw"
