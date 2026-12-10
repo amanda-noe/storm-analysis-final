@@ -11,9 +11,8 @@ YEARS=(2019 2020 2021 2022 2023)
 FILE_TYPES=(details fatalities )
 
 # Setting the download directory
-mkdir -p data/raw
-
 RAW_DIR="data/raw"
+mkdir -p "$RAW_DIR"
 
 # Download the NOAA directory listing
 curl -fsSL --connect-timeout 20 --max-time 300 \
